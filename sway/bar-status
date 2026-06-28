@@ -1,0 +1,13 @@
+#!/bin/sh
+
+while true; do
+    b0=$(cat /sys/class/power_supply/BAT0/capacity 2>/dev/null || echo '?')
+    s0=$(cat /sys/class/power_supply/BAT0/status 2>/dev/null | head -c1)
+    b1=$(cat /sys/class/power_supply/BAT1/capacity 2>/dev/null || echo 'X')
+    s1=$(cat /sys/class/power_supply/BAT1/status 2>/dev/null | head -c1)
+    bri=$(brightnessctl -m 2>/dev/null | awk -F, '{gsub(/%/,"",$4); print $4}')
+    vol=$(pulsemixer --get-volume 2>/dev/null | awk '{print $1}')
+
+    echo "B:${bri}%  V:${vol}%  ${b0}%${s0} ${b1}%${s1}  $(date +'%a, %d-%-m   %H:%M')"
+    sleep 60
+done
